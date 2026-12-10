@@ -4,22 +4,30 @@ def count_islands(m: int, n: int, inputs: list[list[int]]) -> int:
 
     def check_neighbours(r: int, c: int) -> None:
         visited[r][c] = True
+        stack = [(r, c)]
 
-        # up
-        if r > 0 and inputs[r - 1][c] == 1 and not visited[r - 1][c]:
-            check_neighbours(r - 1, c)
+        while stack:
+            r, c = stack.pop()
 
-        # down
-        if r < m - 1 and inputs[r + 1][c] == 1 and not visited[r + 1][c]:
-            check_neighbours(r + 1, c)
+            # up
+            if r > 0 and inputs[r - 1][c] == 1 and not visited[r - 1][c]:
+                visited[r - 1][c] = True
+                stack.append((r - 1, c))
 
-        # left
-        if c > 0 and inputs[r][c - 1] == 1 and not visited[r][c - 1]:
-            check_neighbours(r, c - 1)
+            # down
+            if r < m - 1 and inputs[r + 1][c] == 1 and not visited[r + 1][c]:
+                visited[r + 1][c] = True
+                stack.append((r + 1, c))
 
-        # right
-        if c < n - 1 and inputs[r][c + 1] == 1 and not visited[r][c + 1]:
-            check_neighbours(r, c + 1)
+            # left
+            if c > 0 and inputs[r][c - 1] == 1 and not visited[r][c - 1]:
+                visited[r][c - 1] = True
+                stack.append((r, c - 1))
+
+            # right
+            if c < n - 1 and inputs[r][c + 1] == 1 and not visited[r][c + 1]:
+                visited[r][c + 1] = True
+                stack.append((r, c + 1))
 
     for row in range(m):
         for col in range(n):
@@ -43,5 +51,5 @@ print(count_islands(m=3, n=4, inputs=[[0, 0, 0, 1],
                                       [0, 0, 1, 1],
                                       [0, 1, 0, 1]]))  # expected: 2
 
-# TODO: fix RecursionError on large islands
-print(count_islands(m=100, n=100, inputs=[[1] * 100 for _ in range(100)]))
+# one big island: too deep for a recursive solution
+print(count_islands(m=100, n=100, inputs=[[1] * 100 for _ in range(100)]))  # expected: 1
